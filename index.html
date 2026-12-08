@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riksbanken 2026 — Penningpolitisk översikt &amp; dokumentarkiv</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="icon-btn" title="Visa/dölj sidopanel" aria-label="Visa eller dölj sidopanel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#overview" class="brand" id="brand-home">
+          <span class="brand-emblem" aria-hidden="true">RB</span>
+          <span class="brand-text">
+            <span class="brand-title">Riksbanken 2026</span>
+            <span class="brand-subtitle">Penningpolitiska beslut, protokoll &amp; rapporter</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-search">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="global-search-input"
+            placeholder="Sök i alla 2026-dokument (t.ex. matmoms, Hormuz, räntebana, Thedéen)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="search-kbd" title="Snabbkommando">/</kbd>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Huvudnavigering">
+        <button class="nav-pill active" data-nav="overview">Översikt</button>
+        <button class="nav-pill" data-nav="forecasts">Prognoser</button>
+        <button class="nav-pill" data-nav="board">Direktionen</button>
+        <button class="nav-pill" data-nav="search">Sökning</button>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Mötes- och dokumentnavigering">
+        <div class="sidebar-top">
+          <button class="sidebar-home-btn active" id="nav-overview-btn">
+            <span class="dot-emblem"></span>
+            <span>Årsöversikt &amp; synops 2026</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section-header">
+          <span>Penningpolitiska möten</span>
+          <button id="sort-meetings-btn" class="text-btn" title="Växla kronologisk ordning">Jan → Nov</button>
+        </div>
+
+        <div id="sidebar-meetings" class="sidebar-meetings">
+          <div class="loading-placeholder">Laddar möten...</div>
+        </div>
+
+        <div class="sidebar-section-header">
+          <span>Gemensamma underlag</span>
+        </div>
+        <div id="sidebar-shared" class="sidebar-shared"></div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-meta" id="sidebar-meta"></div>
+        </div>
+      </aside>
+
+      <!-- Main Reading & Overview Pane -->
+      <main class="main-pane" id="main-pane" tabindex="-1">
+        <!-- View 1: Overview / Synopsis / Charts / Board Matrix -->
+        <section id="view-overview" class="view active">
+          <div class="overview-container" id="overview-content">
+            <div class="loading-card">Laddar 2026 års penningpolitiska data...</div>
+          </div>
+        </section>
+
+        <!-- View 2: Document Reader (PDF + Searchable Text + Split View) -->
+        <section id="view-document" class="view">
+          <div class="doc-workspace">
+            <div class="meeting-ribbon" id="doc-meeting-ribbon"></div>
+            <div class="doc-toolbar" id="doc-toolbar"></div>
+            <div class="doc-speaker-bar" id="doc-speaker-bar" hidden></div>
+            <div class="doc-body" id="doc-body"></div>
+          </div>
+        </section>
+
+        <!-- View 3: Excel Workbook Viewer -->
+        <section id="view-excel" class="view">
+          <div class="doc-workspace">
+            <div class="meeting-ribbon" id="excel-meeting-ribbon"></div>
+            <div class="doc-toolbar" id="excel-toolbar"></div>
+            <div class="excel-body" id="excel-body"></div>
+          </div>
+        </section>
+
+        <!-- View 4: Full-Text Global Search -->
+        <section id="view-search" class="view">
+          <div class="search-container" id="search-content"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
