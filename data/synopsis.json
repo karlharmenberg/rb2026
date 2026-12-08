@@ -1,0 +1,146 @@
+{
+  "title": "Riksbankens penningpolitik 2026",
+  "lead": "Från nedåtrisker för inflationen i januari till krig i Mellanöstern, stängt Hormuzsund, slopad vägledning i maj, kraftigt uppreviderad räntebana i september och årets första räntehöjning till 2,00 procent i november – allt under formellt enhälliga beslut (0 reservationer) men med tydliga skiljelinjer i protokollen.",
+  "overview_paragraphs": [
+    "Penningpolitiken under 2026 har präglats av en ovanligt skarp omsvängning i riskbilden. Året inleddes i januari med att styrräntan lämnades oförändrad på 1,75 procent i ett läge där starkare krona, låga utfall och global tullosäkerhet (bl.a. amerikanska hot kring Grönland) fick ledamöter att diskutera nedåtrisker för inflationen – och Per Jansson att öppet överväga en räntesänkning inför marsmötet.",
+    "Den 28 februari ritades spelplanen om i grunden när USA och Israel inledde luftangrepp mot Iran och trafiken genom Hormuzsundet i praktiken stoppades. Stigande olje-, gas-, frakt- och insatsvarupriser sammanföll med att den svenska konjunkturen gradvis tog bättre fart än väntat (BNP-prognosen för 2026 höjdes i september till 2,8 procent) och att kronan tappade merparten av fjolårets förstärkning. Samtidigt trycktes den uppmätta KPIF-inflationen ned med upp till 1,5 procentenheter av tillfälliga finanspolitiska åtgärder (halverad matmoms från april, sänkt drivmedelsskatt och subventionerad kollektivtrafik), vilket gjorde skillnaden mellan uppmätt och rensad inflation (3,0 procent i september) central för kommunikationen.",
+    "Direktionen gick från att avstå framåtblickande vägledning i maj – för första gången sedan uppdateringarna infördes 2024 – via en mindre uppjustering av räntebanan i juni till ett stort hökaktigt skifte i september (topp på 2,43 procent i början av 2028). I november följde årets första räntehöjning med 0,25 procentenheter till 2,00 procent, med signal om ytterligare höjningar i linje med septemberbanan inför årets åttonde och sista möte den 15–16 december."
+  ],
+  "key_themes": [
+    {
+      "title": "Kriget i Mellanöstern & utbudsstörningar",
+      "body": "Stoppet i Hormuzsundet sedan slutet av februari lyfte Brentoljan över 100 USD/fat, tredubblade europeiska gaspriser under 2026 och pressade upp svenska import- och insatsvarupriser (+10–15 %). Central fråga: när kan Riksbanken ”se igenom” utbudschocker?"
+    },
+    {
+      "title": "Tillfälliga finanspolitiska åtgärder maskerar KPIF",
+      "body": "Halverad livsmedelsmoms (april 2026–december 2027), sänkt drivmedelsskatt och rabatterad kollektivtrafik drar ned KPIF med ca 1,5 pe under H2 2026 (KPIF exkl. energi nådde 0,0 % i april) men lyfter i stället inflationen vid utfasningen 2027–2028."
+    },
+    {
+      "title": "Starkare svensk konjunktur men svagare krona",
+      "body": "Bred Q2-tillväxt (+3,3 % å/å) och stigande realinkomster sluter BNP-gapet redan 2027, samtidigt som kronförsvagningen och höjningar från ECB, Fed, Norges Bank och BoJ begränsade utrymmet att avvakta."
+    },
+    {
+      "title": "Enhälliga beslut men tydliga protokollsnyanser",
+      "body": "Samtliga 7 möten hittills slutade enhälligt utan formella reservationer, men i protokollen bryts tydligt olika syner på förebyggande höjningar (Seim vs. Bunge/Jansson), räntebanans höjd (Hjelm) och takten framåt inför december."
+    }
+  ],
+  "unanimity_note": "Direktionen har fattat samtliga 7 penningpolitiska beslut under 2026 enhälligt (4–0 i januari före Göran Hjelms tillträde, därefter 5–0 i mars–november) med 0 formella reservationer mot styrränta, räntebana eller balansräkning/styrsystem. Under ytan rymmer protokollen dock väsentliga sakskillnader – från Janssons snudd-på-reservation för sänkning i januari och Seims argumentation för förebyggande åtstramning i maj till Hjelms markering att septemberbanan var något hög och delade bedömningar i november om hur många fler höjningar som krävs.",
+  "members": [
+    {
+      "name": "Erik Thedéen",
+      "role": "Riksbankschef (ordförande)",
+      "stance_tag": "Pragmatisk mittlinje · tydlig vaksamhet",
+      "summary": "Sätter hög tröskel för sänkning i januari och blir tidigt efter krigsutbrottet i mars skeptisk till att passivt ”se igenom” långvariga utbudsstörningar. Betonar i juni–november att rensad KPIF ligger över målet och att svensk konjunktur står på fast mark, samtidigt som han ser septemberbanan som en balanserad sammanvägning mellan högre kostnadsövervältring och svagare efterfrågan."
+    },
+    {
+      "name": "Anna Seim",
+      "role": "Vice riksbankschef",
+      "stance_tag": "Mest hökaktig · förebyggande linje",
+      "summary": "Årets genomgående mest hökaktiga röst sedan mars. Övervägde att lägga in höjningssannolikhet redan i mars, pläderade i maj för att agera innan fulla bevis syns i statistiken, medgav i september att hon ”brottats” med att inte höja redan då och förordade tidigt en novemberhöjning. Lyfter sköra globala värdekedjor, högre neutral ränta och inflationens regressiva fördelningseffekter."
+    },
+    {
+      "name": "Per Jansson",
+      "role": "Vice riksbankschef",
+      "stance_tag": "Störst omsvängning · starkt databeroende",
+      "summary": "Gör årets tydligaste kursändring: i januari närmast en formell reservation med öppen dörr för mars-sänkning, men efter Irankriget och kronfallet en pragmatisk ”vänta-och-se”-linje mot ”försäkringshöjningar” (hellre större steg senare). I september fullt bakom den brantare banan och i november den ende som uttryckligen håller dörren öppen för ytterligare en höjning redan i december."
+    },
+    {
+      "name": "Aino Bunge",
+      "role": "Förste vice riksbankschef",
+      "stance_tag": "Balanserad · prövande gradualist",
+      "summary": "Avvisar uttryckligen förebyggande höjningar i maj och förespråkar genomgående en ”prövande ansats” steg för steg. Välkomnar den starkare svenska konjunkturen men framhåller räntekänsliga hushåll, oktoberfallet i hushållsförtroendet, vikten av att hålla KPIF = 2 % glasklart inför avtalsrörelsen samt finansiella stabilitetsrisker kring AI-värderingar, private credit och statsskulder."
+    },
+    {
+      "name": "Göran Hjelm",
+      "role": "Vice riksbankschef (från mars 2026)",
+      "stance_tag": "Mest försiktig kring räntebanans höjd",
+      "summary": "Deltar från marsmötet med en tydlig principiell ram: hög måltrovärdighet och lediga resurser ger utrymme att se igenom kortvariga utbudschocker. Markerar i september som enda ledamot att räntebanan är ”något hög givet utvecklingen i prognosen” och förklarar i november att endast de mer långvariga utbudsstörningarna tippade över mot en höjning – med bedömningen att bara ”ytterligare en höjning” framstår som sannolik."
+    }
+  ],
+  "meetings": {
+    "2026-01-januari": {
+      "decision_short": "Oförändrad 1,75 %",
+      "vote_summary": "Enhälligt 4–0 · 0 reservationer (före Göran Hjelms tillträde)",
+      "summary": "Styrräntan lämnades oförändrad på 1,75 procent mitt i kraftig geopolitisk oro kring USA:s anspråk på Grönland och tullhot mot Europa. Dollarn föll och kronan stärktes markant (~3 % starkare än decemberprognosen i KIX), samtidigt som decemberinflationen kom in lägre än väntat (KPIF 2,1 %, KPIF exkl. energi 2,3 %) och svensk tillväxt överraskade svagt uppåt.",
+      "guidance": "Ingen ny prognos. Vägledningen från december 2025 stod fast: styrräntan förväntades ligga kvar på 1,75 % under en tid framöver.",
+      "nuances": "Per Jansson övervägde en formell reservation mot den oförändrade kommunikationen och öppnade för en sänkning i mars, medan Erik Thedéen satte en hög tröskel för sänkningar och Anna Seim såg avtagande uppåtrisker men skör global utbudssida.",
+      "quote": {
+        "text": "Av det jag anfört ovan framgår att det inte kan uteslutas att jag på vårt nästa penningpolitiska möte den 18 mars kommer att lägga min röst på att vi bör sänka styrräntan.",
+        "speaker": "Per Jansson",
+        "page": 9
+      }
+    },
+    "2026-03-mars": {
+      "decision_short": "Oförändrad 1,75 %",
+      "vote_summary": "Enhälligt 5–0 · 0 reservationer · Göran Hjelms första möte",
+      "summary": "USA:s och Israels angrepp på Iran den 28 februari och det praktiska stoppet i Hormuzsundet drev Brentoljan över 100 USD/fat och reverserade kronans uppgång. Samtidigt var februariinflationen överraskande låg (KPIF 1,7 %, KPIF exkl. energi 1,4 %). BNP-prognosen för 2026 sänktes till 2,5 % (2,9 %) och KPIF 2026 höjdes till 1,5 % (0,9 %). Direktionen sänkte också enhälligt påslaget i den kompletterande likviditetsfaciliteten från +0,75 till +0,30 pe.",
+      "guidance": "Räntebanan lämnades helt oförändrad jämfört med december 2025 (1,75 % Q2–Q3 2026, 1,77 % Q4 2026, 1,94 % Q4 2027), kompletterad med två alternativscenarier (utbudschock → höjningar över 2,5 %; svag efterfrågan → sänkningar).",
+      "nuances": "Per Jansson släppte sänkningsplanerna sedan Irankriget skapat ett nytt läge. Anna Seim övervägde att lägga in höjningssannolikhet i närtid och Erik Thedéen varnade mot att förutsätta att centralbanken kan se igenom utbudsstörningar.",
+      "quote": {
+        "text": "Vi har stadig kurs, men vår beredskap att gira är hög.",
+        "speaker": "Erik Thedéen",
+        "page": 20
+      }
+    },
+    "2026-05-maj": {
+      "decision_short": "Oförändrad 1,75 %",
+      "vote_summary": "Enhälligt 5–0 · 0 reservationer · Vägledningen slopas",
+      "summary": "Efter mer än två månaders krig och stängt Hormuzsund steg oljeterminer, frakter och insatsvarupriser samt inflationen i omvärlden (euroområdet 3,0 %, USA 3,3 %), samtidigt som svensk Snabb-KPI för april på mötesmorgonen föll till 0,8 % (KPIF) och 0,0 % (KPIF exkl. energi) efter halverad matmoms den 1 april och svagare tjänstepriser. Importpriser och företagsprisplaner pekade dock uppåt.",
+      "guidance": "Historiskt skifte: för första gången sedan uppdateringarna infördes 2024 avstod direktionen helt från framåtblickande räntevägledning och betonade beredskap att snabbt lägga om politiken, inklusive höja räntan.",
+      "nuances": "Tydlig principiell klyfta: Anna Seim argumenterade för att man kan behöva höja innan beständig inflation syns i data (med stöd i uppåtoron från Thedéen), medan Aino Bunge uttryckligen avvisade förebyggande höjningar och Per Jansson samt Göran Hjelm manade till tålamod.",
+      "quote": {
+        "text": "När vi väl ser tydliga inflationseffekter i data är det med all sannolikhet för sent och min uppfattning är därför att vi kan behöva agera innan vi ser tydliga tecken på mer beständig inflation i inkommande statistik.",
+        "speaker": "Anna Seim",
+        "page": 7
+      }
+    },
+    "2026-06-juni": {
+      "decision_short": "Oförändrad 1,75 %",
+      "vote_summary": "Enhälligt 5–0 · 0 reservationer · Första uppjusteringen av banan",
+      "summary": "Fyra månaders krig hade drivit upp global inflation (USA 4,2 %, euroområdet 3,2 %) och fått ECB, Norges Bank och BoJ att höja räntan, även om en bräcklig avsiktsförklaring mellan USA och Iran kom efter räknestopp (11 juni). I Sverige sänkte tre tillfälliga finanspolitiska åtgärder (matmoms, drivmedelsskatt, kollektivtrafik) KPIF med som mest 1,5 pe under Q3; rensad KPIF låg i maj på 2,4 %. BNP-prognosen 2026 sänktes till 2,2 %.",
+      "guidance": "Årets första stramare räntebana (1,82 % Q4 2026, 2,00 % Q4 2027, 2,20 % Q2 2029): sannolikheten för en räntehöjning senare under 2026 bedömdes ha ökat jämfört med mars.",
+      "nuances": "Erik Thedéen och Anna Seim varnade för bredare globala inflationsimpulser och ärrbildning i värdekedjor, medan Göran Hjelm ansåg att marsbanan i grunden stod sig om fredsöppningen höll och Per Jansson avvisade ”försäkringshöjningar”.",
+      "quote": {
+        "text": "Dagens beslut innebär att vi skiftar den tidigare utlagda kursen i en något stramare riktning. Men roderutslaget är än så länge litet - det kan snabbt både ökas och minskas beroende på hur inflationsriskerna förändras.",
+        "speaker": "Erik Thedéen",
+        "page": 19
+      }
+    },
+    "2026-08-augusti": {
+      "decision_short": "Oförändrad 1,75 %",
+      "vote_summary": "Enhälligt 5–0 · 0 reservationer",
+      "summary": "Vapenvilan i Mellanöstern löpte ut och junis fredsavsiktsförklaring bedömdes överspelad, medan torka i Europa bidrog till höga gas- och elpriser. I Sverige överraskade preliminär Q2-BNP uppåt (+1,4 % kv/kv, +2,8 % å/å) och KPIF i juli blev något högre än väntat (0,7 % uppmätt; 2,2 % rensat för finanspolitiska åtgärder, KPIF exkl. energi och åtgärder 1,6 %), delvis drivet av resepriser, medan arbetsmarknaden släpade efter.",
+      "guidance": "Sannolikheten för en räntehöjning senare i år kvarstod från juniprognosen (ca 50 %); penningpolitiken skulle stramas åt om sommarens högre inflation blev bredare och mer bestående.",
+      "nuances": "Anna Seim (hökaktig) pekade på starkt 3- och 6-månadersmomentum och kallade oljelageruttagen ”konstgjord andning”; Erik Thedéen slog fast att nästa steg blir en höjning. Göran Hjelm lyfte att momentum exkl. resor bara var knappt 1,5 %, och Per Jansson vidhöll skepsisen mot försäkringshöjningar.",
+      "quote": {
+        "text": "Vinden har tilltagit och farten har ökat och med det ökar också riskerna något. Nästa steg blir att minska segelytan, men tidpunkten för det är fortfarande osäker.",
+        "speaker": "Erik Thedéen",
+        "page": 19
+      }
+    },
+    "2026-09-september": {
+      "decision_short": "Oförändrad 1,75 %",
+      "vote_summary": "Enhälligt 5–0 · 0 reservationer · Kraftigt höjd räntebana",
+      "summary": "En kraftig revidering av den makroekonomiska bilden: bekräftad stark Q2-BNP (+3,3 % å/å) lyfte helårsprognosen för 2026 från 2,2 % till 2,8 % med slutet BNP-gap redan 2027. Samtidigt förvärrades kriget (störningar i saudisk exportinfrastruktur och kring Bab el-Mandeb), oljan passerade åter 100 USD/fat, både ECB och Fed höjde i september och kronan försvagades brett (KIX-prognos 2027 höjd till 121,0). Augustiinflationen (KPIF 0,7 %, rensad 2,2 %) gav dock utrymme att avvakta ett möte till.",
+      "guidance": "Dramatiskt höjd räntebana (+ca 0,50 pe H2 2027): 1,85 % Q4 2026, 2,07 % Q1 2027, 2,42 % Q4 2027 och topp på 2,43 % Q1 2028. Tydlig signal om att räntehöjningarna väntas inledas i år.",
+      "nuances": "Anna Seim medgav att hon ”brottats” med att inte höja redan i september och pekade – liksom Erik Thedéen – uttryckligen ut november för första höjningen. Göran Hjelm markerade som enda ledamot att räntebanan var ”något hög givet utvecklingen i prognosen”, medan Per Jansson helt stödde banan men ville nyttja tidsoptionen.",
+      "quote": {
+        "text": "Om inget inträffar som omkullkastar min nuvarande bild av de ekonomiska utsikterna så kommer jag därför att förorda en första höjning av styrräntan vid vårt möte i november.",
+        "speaker": "Anna Seim",
+        "page": 19
+      }
+    },
+    "2026-11-november": {
+      "decision_short": "Höjd till 2,00 % (+0,25 pe)",
+      "vote_summary": "Enhälligt 5–0 · 0 reservationer · Första räntehöjningen 2026",
+      "summary": "Styrräntan höjdes med 0,25 procentenheter till 2,00 procent (tillämpas fr.o.m. 11 november) – den första ändringen sedan september 2025. Preliminär Q3-BNP (+0,4 % kv/kv) och sysselsättningen bekräftade återhämtningen (trots oktoberras i hushållsförtroendet), medan kriget i Mellanöstern bestod, olje- och gaspriser låg kvar högt, svenska importpriser stigit nästan 15 % sedan krigsutbrottet och september-KPIF rensat för finanspolitiska åtgärder hoppade till 3,0 % (uppmätt 1,5 %; rensad exkl. energi 1,6 %).",
+      "guidance": "Septemberprognosens räntebana stod fast: om utsikterna står sig är ytterligare räntehöjningar sannolika under det närmaste året. Nästa Penningpolitiska rapport publiceras 16 december 2026.",
+      "nuances": "Klart delade vyer om fortsatt takt: Per Jansson öppnade för en höjning redan i december (”knappt två ytterligare höjningar”), Thedéen och Seim såg gradvis normalisering längs septemberbanan, Aino Bunge betonade stark villkorlighet givet hushållsförtroendet och Göran Hjelm bedömde endast ”ytterligare en höjning” som sannolik.",
+      "quote": {
+        "text": "Om vi i ett parallellt universum hade haft samma prognosbild för inflation och resursutnyttjande men utan de kostnadsdrivande utbudsstörningar inklusive den riskbild de innebär hade optionsvärdet att vänta ytterligare med räntehöjning vägt över.",
+        "speaker": "Göran Hjelm",
+        "page": 13
+      }
+    }
+  }
+}
