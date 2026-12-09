@@ -91,6 +91,30 @@
     return Number(n).toFixed(decimals).replace(".", ",");
   }
 
+  function finiteRate(value) {
+    if (typeof value !== "number" && (typeof value !== "string" || !value.trim())) return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function rateChange(value) {
+    const change = finiteRate(value);
+    if (change === null) return { kind: "missing", label: "Uppgift saknas" };
+    if (change < 0) return { kind: "cut", label: `−${fmtNum(Math.abs(change))}` };
+    if (change > 0) return { kind: "hike", label: `+${fmtNum(change)}` };
+    return { kind: "hold", label: fmtNum(change) };
+  }
+
+  function meetingRate(voting = {}) {
+    const { kind, label } = rateChange(voting.rate_change);
+    const rate = finiteRate(voting.policy_rate);
+    const level = rate === null ? "" : ` ${fmtNum(rate)} %`;
+    if (kind === "missing") return { kind, label: level ? `Styrränta${level}` : "Ränteuppgift saknas" };
+    if (kind === "hold") return { kind, label: `Oförändrad${level}` };
+    const direction = kind === "cut" ? "Sänkt" : "Höjd";
+    return { kind, label: `${direction} ${label} pe${level ? ` →${level}` : ""}` };
+  }
+
   function fmtSize(bytes) {
     if (!bytes) return "";
     if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
@@ -219,11 +243,7 @@
     const parts = [];
     for (const m of meetings) {
       const expanded = state.expandedMeetings.has(m.id);
-      const voting = m.voting || {};
-      const isHike = voting.rate_change && Number(voting.rate_change) > 0;
-      const rateLabel = isHike
-        ? `+${fmtNum(voting.rate_change)} → ${fmtNum(voting.policy_rate)} %`
-        : `${fmtNum(voting.policy_rate ?? 1.75)} %`;
+      const rate = meetingRate(m.voting ?? undefined);
 
       const docsHtml = m.documents
         .map((d) => {
@@ -256,7 +276,7 @@
               <span class="meeting-name">${esc(m.month_label)}</span>
               <span class="meeting-type-dot ${esc(m.meeting_type)}">${m.meeting_type === "rapport" ? "PPR" : "Uppd."}</span>
             </span>
-            <span class="rate-chip ${isHike ? "hike" : "hold"}">${esc(rateLabel)}</span>
+            <span class="rate-chip ${rate.kind}">${esc(rate.label)}</span>
           </button>
           <div class="meeting-docs-list">${docsHtml}</div>
         </div>
@@ -712,28 +732,28 @@
         const cells = mem.votes
           .map((v) => {
             const m = meetingByDate.get(v.meeting_date);
-            if (v.rate_change === null || v.rate_change === undefined) {
-              return `<td><span class="vote-na">${m ? "Ej tillträdd" : "Planerat"}</span></td>`;
+            const change = rateChange(v.rate_change);
+            if (change.kind === "missing") {
+              const label = m ? change.label : "Planerat";
+              return `<td><span class="vote-na">${label}</span></td>`;
             }
-            const isHike = Number(v.rate_change) > 0;
-            const txt = isHike ? `+${fmtNum(v.rate_change)}` : "0,00";
             const page = m && m.speaker_pages ? m.speaker_pages[mem.name] : null;
             const protId = m ? m.protokoll_doc_id : null;
             if (protId) {
               return `
                 <td>
-                  <button class="vote-cell-btn ${isHike ? "hike" : "hold"}"
+                  <button class="vote-cell-btn ${change.kind}"
                     data-jump-doc="${esc(protId)}"
                     data-jump-page="${page || 1}"
                     data-jump-member="${esc(mem.name)}"
                     title="Öppna ${esc(mem.name)}s anförande i ${esc(m.title)} (s. ${page || 1})">
-                    <span>${txt}</span>
+                    <span>${change.label}</span>
                     <span class="vote-cell-sub">${page ? `s. ${page}` : "protokoll"}</span>
                   </button>
                 </td>
               `;
             }
-            return `<td><span class="rate-chip ${isHike ? "hike" : "hold"}">${txt}</span></td>`;
+            return `<td><span class="rate-chip ${change.kind}">${change.label}</span></td>`;
           })
           .join("");
 
@@ -741,7 +761,7 @@
           <tr>
             <td>${esc(mem.name)}</td>
             ${cells}
-            <td><strong>${mem.holds}</strong> oför. / <strong>${mem.hikes}</strong> höjn.</td>
+            <td><strong>${mem.cuts ?? 0}</strong> sänkn. / <strong>${mem.holds}</strong> oför. / <strong>${mem.hikes}</strong> höjn.</td>
           </tr>
         `;
       })
@@ -782,10 +802,7 @@
 
     const cards = state.appData.meetings.map((m) => {
       const voting = m.voting || {};
-      const isHike = voting.rate_change && Number(voting.rate_change) > 0;
-      const rateBadge = isHike
-        ? `Höjd +${fmtNum(voting.rate_change)} pe → ${fmtNum(voting.policy_rate)} %`
-        : `Oförändrad ${fmtNum(voting.policy_rate ?? 1.75)} %`;
+      const rate = meetingRate(voting);
 
       const voteMeta =
         voting.votes_for != null
@@ -809,7 +826,7 @@
         .join("");
 
       return `
-        <article class="meeting-card ${isHike ? "is-hike" : ""}">
+        <article class="meeting-card ${rate.kind === "hike" ? "is-hike" : ""}">
           <div class="meeting-card-top">
             <div>
               <h3 class="meeting-card-title">${esc(m.title)}</h3>
@@ -819,7 +836,7 @@
             </div>
             <div class="meeting-card-badges">
               <span class="meeting-type-dot ${esc(m.meeting_type)}">${m.meeting_type === "rapport" ? "Penningpolitisk rapport" : "Penningpolitisk uppdatering"}</span>
-              <span class="rate-chip ${isHike ? "hike" : "hold"}">${esc(rateBadge)}</span>
+              <span class="rate-chip ${rate.kind}">${esc(rate.label)}</span>
             </div>
           </div>
           <div class="meeting-doc-pills">${docButtons}</div>
