@@ -29,6 +29,10 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.riksbank.se"
 YEAR = 2026
+# Official Riksbank calendar: meeting on 15 Dec, decision release on 16 Dec.
+# https://www.riksbank.se/sv/press-och-publicerat/kalender/kalender-2026/?month=12
+DECEMBER_MEETING_ID = "2026-12-december"
+DECEMBER_MEETING_DATE = "2026-12-15"
 INDEX_BESLUT_URL = f"{BASE_URL}/sv/penningpolitik/penningpolitisk-rapport/?year={YEAR}"
 INDEX_FORDJUPNINGAR_URL = f"{BASE_URL}/sv/penningpolitik/penningpolitisk-rapport/fordjupningar-i-de-penningpolitiska-rapporterna/?year={YEAR}"
 INDEX_PROTOKOLL_URL = f"{BASE_URL}/sv/penningpolitik/penningpolitisk-rapport/penningpolitiska-protokoll/?year={YEAR}"
@@ -181,7 +185,7 @@ def discover_meetings() -> list[dict]:
                 "month_label": month_label,
                 "title": f"{month_label} {YEAR}",
                 "published_date": pub_date,
-                "meeting_date": None,
+                "meeting_date": DECEMBER_MEETING_DATE if slug == DECEMBER_MEETING_ID else None,
                 "page_url": full_url,
                 "press_release_page_url": None,
                 "meeting_type": None,
@@ -447,9 +451,9 @@ def main() -> int:
         "source": BASE_URL,
         "upcoming_meetings": [
             {
-                "id": "2026-12-december",
+                "id": DECEMBER_MEETING_ID,
                 "title": "December 2026",
-                "meeting_date": "2026-12-15",
+                "meeting_date": DECEMBER_MEETING_DATE,
                 "published_date": "2026-12-16",
                 "meeting_type": "rapport",
                 "note": "Planerat penningpolitiskt möte (besked och penningpolitisk rapport publiceras 16 december 2026). Kör ./scripts/update.sh efter publicering.",
