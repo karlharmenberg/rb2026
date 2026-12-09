@@ -457,6 +457,17 @@ body {
   color: var(--hike-600);
 }
 
+.rate-chip.cut,
+.vote-cell-btn.cut {
+  background: #e5eef7;
+  color: #284f78;
+}
+
+.rate-chip.missing {
+  background: #f0ece4;
+  color: var(--ink-500);
+}
+
 .rate-chip.upcoming {
   background: var(--gold-100);
   color: var(--gold-600);
