@@ -23,7 +23,8 @@ Ett lokalt, fristående git-arkiv och interaktivt läsgränssnitt för genomgån
 
 ## Kom igång
 
-Starta den lokala webbservern (fungerar helt offline, inga externa beroenden):
+- **Webbsida (GitHub Pages):** https://karlharmenberg.github.io/rb2026/
+- **Lokalt (helt offline):** Starta den lokala webbservern (inga externa beroenden):
 
 ```bash
 ./serve.sh
