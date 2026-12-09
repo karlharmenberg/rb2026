@@ -2,8 +2,8 @@
 """
 Extraherar sidvis text från samtliga nedladdade PDF-filer (parallellt via pdftotext),
 tolkar alla Excel-filer (sifferunderlag, Utfall och prognoser samt Direktionens röstning)
-och bygger statiska JSON-datafiler för den lokala webbsidan:
-  - data/app-data.json        (möten, dokumentmetadata, röstning, prognosdiagram, synops)
+och bygger statiska JSON-datafiler för webbsidan:
+  - data/app-data.json        (möten, dokumentmetadata, röstning, prognosdiagram)
   - data/search-index.json    (sidvis fulltext för omedelbar offline-sökning och Textvy)
   - data/excel/<doc_id>.json  (blad-för-blad-tabeller för interaktiv Excel-visare)
 """
@@ -25,7 +25,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 EXCEL_OUT_DIR = DATA_DIR / "excel"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
-SYNOPSIS_PATH = DATA_DIR / "synopsis.json"
 
 BOARD_MEMBERS = [
     "Erik Thedéen",
@@ -523,11 +522,6 @@ def main() -> int:
     voting_2026 = parse_voting_2026(rostning_path) if rostning_path.exists() else {}
     forecasts = parse_forecasts(manifest)
 
-    # Load authored synopsis if present
-    synopsis = {}
-    if SYNOPSIS_PATH.exists():
-        synopsis = json.loads(SYNOPSIS_PATH.read_text(encoding="utf-8"))
-
     # Attach meeting-level voting info + protokoll speaker_pages shortcut
     voting_by_date = {v["meeting_date"]: v for v in voting_2026.get("meetings", [])}
     for m in manifest["meetings"]:
@@ -556,7 +550,6 @@ def main() -> int:
         "shared_documents": manifest.get("shared_documents", []),
         "voting_2026": voting_2026,
         "forecasts": forecasts,
-        "synopsis": synopsis,
     }
 
     (DATA_DIR / "app-data.json").write_text(

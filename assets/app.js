@@ -341,69 +341,50 @@
 
   function renderOverview() {
     const data = state.appData;
-    const syn = data.synopsis || {};
     const stats = data.stats;
     const voting = data.voting_2026 || {};
-    const lastHeld = [...(voting.meetings || [])].reverse().find((m) => m.held);
+    const heldMeetings = (voting.meetings || []).filter((m) => m.held);
+    const lastHeld = heldMeetings[heldMeetings.length - 1];
     const currentRate = lastHeld ? fmtNum(lastHeld.policy_rate) : "2,00";
-
-    const overviewParas = (syn.overview_paragraphs || [])
-      .map((p) => `<p>${esc(p)}</p>`)
-      .join("");
-
-    const themesHtml = (syn.key_themes || [])
-      .map((t) => `<li><strong>${esc(t.title)}</strong>${esc(t.body)}</li>`)
-      .join("");
+    const totalReservations = heldMeetings.reduce(
+      (sum, m) =>
+        sum +
+        Number(m.votes_against || 0) +
+        Number(m.path_reservations || 0) +
+        Number(m.asset_reservations || 0),
+      0
+    );
+    const rapportCount = data.meetings.filter((m) => m.meeting_type === "rapport").length;
+    const uppCount = data.meetings.length - rapportCount;
 
     const html = `
       <div class="hero">
-        <div class="hero-kicker">Sveriges Riksbank · Penningpolitisk årsgenomgång</div>
-        <h1>${esc(syn.title || "Riksbankens penningpolitik 2026")}</h1>
-        <p class="hero-lead">${esc(syn.lead || "Samlat lokalt arkiv och översikt av Riksbankens penningpolitiska beslut, protokoll, rapporter, uppdateringar och sifferunderlag under 2026.")}</p>
+        <div class="hero-kicker">Sveriges Riksbank · Penningpolitiskt dokumentarkiv</div>
+        <h1>Riksbankens penningpolitik 2026</h1>
+        <p class="hero-lead">Officiella penningpolitiska beslut, pressmeddelanden, protokoll, rapporter, uppdateringar, fördjupningar och sifferunderlag för 2026 från Sveriges Riksbank.</p>
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">Aktuell styrränta</div>
-            <div class="kpi-value accent-hike">${currentRate} %</div>
-            <div class="kpi-sub">Höjd +0,25 pe den 3 nov (gäller 11 nov)</div>
+            <div class="kpi-value ${lastHeld && Number(lastHeld.rate_change) > 0 ? "accent-hike" : ""}">${currentRate} %</div>
+            <div class="kpi-sub">${lastHeld ? `Beslut ${fmtDateSv(lastHeld.meeting_date)} (${Number(lastHeld.rate_change) > 0 ? "+" : ""}${fmtNum(lastHeld.rate_change)} pe)` : ""}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Genomförda möten</div>
+            <div class="kpi-label">Publicerade möten</div>
             <div class="kpi-value">${stats.meetings_held} av ${stats.meetings_scheduled}</div>
-            <div class="kpi-sub">3 rapporter · 4 uppdateringar · dec kommande</div>
+            <div class="kpi-sub">${rapportCount} rapporter · ${uppCount} uppdateringar</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Enhällighet &amp; reservationer</div>
-            <div class="kpi-value">0 reservationer</div>
-            <div class="kpi-sub">Enhälliga beslut i samtliga ${stats.meetings_held} möten</div>
+            <div class="kpi-label">Formella reservationer</div>
+            <div class="kpi-value">${totalReservations}</div>
+            <div class="kpi-sub">Enligt direktionens-rostning.xlsx</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Arkiverade underlag</div>
+            <div class="kpi-label">Arkiverade filer</div>
             <div class="kpi-value">${stats.total_documents} filer</div>
             <div class="kpi-sub">${stats.pdf_count} PDF (${stats.total_pages} s.) · ${stats.excel_count} Excel</div>
           </div>
         </div>
       </div>
-
-      <!-- Synopsis -->
-      <section class="section-block" id="sec-synopsis">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Sammanfattning av året</div>
-            <h2>Penningpolitikens utveckling under 2026</h2>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-subtle" data-quick-open-last="protokoll">Läs novemberprotokollet</button>
-            <button class="btn-subtle" data-quick-open-last="beslut">Läs novemberbeslutet</button>
-          </div>
-        </div>
-        <div class="synopsis-grid">
-          <div class="prose">${overviewParas}</div>
-          <div class="themes-box">
-            <h3>Huvudteman i 2026 års beslut</h3>
-            <ul class="theme-list">${themesHtml}</ul>
-          </div>
-        </div>
-      </section>
 
       <!-- Interactive Forecast Charts -->
       <section class="section-block" id="sec-forecasts">
@@ -411,7 +392,7 @@
           <div>
             <div class="section-kicker">Sifferunderlag · Utfall och prognoser</div>
             <h2>Räntebana och makroekonomiska prognoser</h2>
-            <p class="section-desc">Jämför hur Riksbankens prognoser reviderats mellan rapporterna från december 2025 till september 2026 (samt novemberhöjningen till 2,00 %).</p>
+            <p class="section-desc">Officiella tidsserier från Riksbankens Utfall och prognoser (PPR dec 2025 – sep 2026) samt beslutad styrränta.</p>
           </div>
           ${
             data.forecasts && data.forecasts.source_doc_id
@@ -428,13 +409,13 @@
         <div class="chart-footnote" id="chart-footnote"></div>
       </section>
 
-      <!-- Executive Board Voting & Stances -->
+      <!-- Executive Board Voting Matrix -->
       <section class="section-block" id="sec-board">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Direktionen · Röstning &amp; nyanser</div>
-            <h2>Röstningsmatris och ledamotsprofiler 2026</h2>
-            <p class="section-desc">Klicka på valfri cell i tabellen för att hoppa direkt till ledamotens anförande i det penningpolitiska protokollet.</p>
+            <div class="section-kicker">Direktionen · Officiell röstningsdata</div>
+            <h2>Direktionens röstning 2026</h2>
+            <p class="section-desc">Data från direktionens-rostning.xlsx. Klicka på valfri cell för att öppna ledamotens anförande i det penningpolitiska protokollet.</p>
           </div>
           ${
             data.shared_documents && data.shared_documents[0]
@@ -442,22 +423,16 @@
               : ""
           }
         </div>
-        ${
-          syn.unanimity_note
-            ? `<div class="unanimity-banner"><div><strong>Formell enighet – men tydliga nyanser i protokollen:</strong> ${esc(syn.unanimity_note)}</div></div>`
-            : ""
-        }
         <div class="table-scroll" id="voting-matrix-wrap"></div>
-        <div class="member-cards" id="member-cards-wrap"></div>
       </section>
 
-      <!-- Meeting-by-meeting timeline -->
+      <!-- Meeting-by-meeting document index -->
       <section class="section-block" id="sec-meetings">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Kronologisk genomgång</div>
-            <h2>Möte för möte under 2026</h2>
-            <p class="section-desc">Kort synops av varje möte, beslut, direktionens framåtblickande kommunikation och direktlänkar till alla tillhörande dokument.</p>
+            <div class="section-kicker">Dokumentarkiv per möte</div>
+            <h2>Penningpolitiska möten 2026</h2>
+            <p class="section-desc">Samtliga publicerade dokument per möte — beslut, pressmeddelanden, protokoll, rapporter/uppdateringar, pressträff, fördjupningar och Excel-underlag.</p>
           </div>
         </div>
         <div class="meeting-cards" id="meeting-cards-wrap"></div>
@@ -468,7 +443,6 @@
 
     renderChartSection();
     renderVotingMatrix();
-    renderMemberCards();
     renderMeetingCards();
   }
 
@@ -801,62 +775,22 @@
     `;
   }
 
-  function renderMemberCards() {
-    const members = (state.appData.synopsis && state.appData.synopsis.members) || [];
-    const wrap = document.getElementById("member-cards-wrap");
-    if (!members.length) {
-      wrap.innerHTML = "";
-      return;
-    }
-
-    wrap.innerHTML = members
-      .map((mem) => {
-        const jumps = state.appData.meetings
-          .map((m) => {
-            const page = m.speaker_pages && m.speaker_pages[mem.name];
-            if (!page || !m.protokoll_doc_id) return "";
-            return `
-              <button class="jump-pill"
-                data-jump-doc="${esc(m.protokoll_doc_id)}"
-                data-jump-page="${page}"
-                title="Öppna ${esc(mem.name)} i ${esc(m.title)} (s. ${page})">
-                ${MONTH_SHORT[m.month_num]} s.${page}
-              </button>
-            `;
-          })
-          .filter(Boolean)
-          .join("");
-
-        return `
-          <article class="member-card">
-            <div class="member-card-head">
-              <div>
-                <div class="member-name">${esc(mem.name)}</div>
-                <div class="member-role">${esc(mem.role || "")}</div>
-              </div>
-              ${mem.stance_tag ? `<span class="stance-badge">${esc(mem.stance_tag)}</span>` : ""}
-            </div>
-            <p class="member-summary">${esc(mem.summary || "")}</p>
-            <div class="member-jumps">${jumps}</div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  /* ---------- Meeting-by-Meeting Timeline Cards ---------- */
+  /* ---------- Meeting-by-Meeting Raw Document Index ---------- */
 
   function renderMeetingCards() {
-    const synMeetings = (state.appData.synopsis && state.appData.synopsis.meetings) || {};
     const wrap = document.getElementById("meeting-cards-wrap");
 
     const cards = state.appData.meetings.map((m) => {
-      const ms = synMeetings[m.id] || {};
       const voting = m.voting || {};
       const isHike = voting.rate_change && Number(voting.rate_change) > 0;
       const rateBadge = isHike
-        ? `Höjd +0,25 pe → ${fmtNum(voting.policy_rate)} %`
+        ? `Höjd +${fmtNum(voting.rate_change)} pe → ${fmtNum(voting.policy_rate)} %`
         : `Oförändrad ${fmtNum(voting.policy_rate ?? 1.75)} %`;
+
+      const voteMeta =
+        voting.votes_for != null
+          ? ` · Röstetal ${voting.votes_for}–${voting.votes_against ?? 0} · ${(voting.votes_against ?? 0) + (voting.path_reservations ?? 0) + (voting.asset_reservations ?? 0)} reservationer`
+          : "";
 
       const docButtons = m.documents
         .map((d) => {
@@ -864,26 +798,15 @@
             d.category === "fordjupning"
               ? `Fördjupning: ${d.title.replace(/,\s*Analys i penningpolitisk rapport.*$/i, "")}`
               : SHORT_CAT_LABELS[d.category] || d.category_label;
-          return `<button class="doc-pill" data-doc-id="${esc(d.id)}" title="${esc(d.title)}">${esc(label)}</button>`;
+          const meta =
+            d.extension === "pdf" && d.page_count
+              ? ` (${d.page_count} s.)`
+              : d.sheet_count
+              ? ` (${d.sheet_count} blad)`
+              : "";
+          return `<button class="doc-pill" data-doc-id="${esc(d.id)}" title="${esc(d.title)}">${esc(label)}<span style="opacity:0.65;font-weight:500;">${esc(meta)}</span></button>`;
         })
         .join("");
-
-      const quoteHtml =
-        ms.quote && ms.quote.text
-          ? `
-        <blockquote class="meeting-quote">
-          ”${esc(ms.quote.text)}”
-          <span class="meeting-quote-attr">
-            — ${esc(ms.quote.speaker)}${ms.quote.page ? `, protokoll s. ${ms.quote.page}` : ""}
-            ${
-              m.protokoll_doc_id && ms.quote.page
-                ? ` · <button class="text-btn" data-jump-doc="${esc(m.protokoll_doc_id)}" data-jump-page="${ms.quote.page}" style="padding:0 4px;">Läs i protokollet →</button>`
-                : ""
-            }
-          </span>
-        </blockquote>
-      `
-          : "";
 
       return `
         <article class="meeting-card ${isHike ? "is-hike" : ""}">
@@ -891,8 +814,7 @@
             <div>
               <h3 class="meeting-card-title">${esc(m.title)}</h3>
               <div class="meeting-card-dates">
-                Möte ${esc(fmtDateSv(m.meeting_date))} · Besked ${esc(fmtDateSv(m.published_date))}
-                ${ms.vote_summary ? ` · ${esc(ms.vote_summary)}` : ""}
+                Möte ${esc(fmtDateSv(m.meeting_date))} · Besked ${esc(fmtDateSv(m.published_date))}${esc(voteMeta)} · ${m.documents.length} dokument
               </div>
             </div>
             <div class="meeting-card-badges">
@@ -900,18 +822,6 @@
               <span class="rate-chip ${isHike ? "hike" : "hold"}">${esc(rateBadge)}</span>
             </div>
           </div>
-          ${ms.summary ? `<p class="meeting-card-summary">${esc(ms.summary)}</p>` : ""}
-          ${
-            ms.guidance
-              ? `<div class="meeting-card-guidance"><strong>Räntebana &amp; kommunikation:</strong> ${esc(ms.guidance)}</div>`
-              : ""
-          }
-          ${
-            ms.nuances
-              ? `<div class="meeting-card-guidance"><strong>Nyanser i direktionen:</strong> ${esc(ms.nuances)}</div>`
-              : ""
-          }
-          ${quoteHtml}
           <div class="meeting-doc-pills">${docButtons}</div>
         </article>
       `;
@@ -920,16 +830,13 @@
     for (const up of state.appData.upcoming_meetings || []) {
       cards.push(`
         <article class="meeting-card" style="border-left-color:var(--gold-600);border-style:dashed;background:rgba(246,239,224,0.45);">
-          <div class="meeting-card-top">
+          <div class="meeting-card-top" style="margin-bottom:0;">
             <div>
               <h3 class="meeting-card-title">${esc(up.title)} (kommande)</h3>
               <div class="meeting-card-dates">Planerat möte ${esc(fmtDateSv(up.meeting_date))} · Besked och Penningpolitisk rapport publiceras ${esc(fmtDateSv(up.published_date))}</div>
             </div>
             <span class="rate-chip upcoming">Ej publicerat ännu</span>
           </div>
-          <p class="meeting-card-summary" style="margin-bottom:0;color:var(--ink-700);">
-            ${esc(up.note || "")}
-          </p>
         </article>
       `);
     }
@@ -1505,7 +1412,7 @@
 
     const tokens = parseQueryTokens(state.searchQuery);
     if (!tokens.length) {
-      const suggestions = ["matmoms", "Hormuz", "räntebana", "oljepris", "reservation", "hushållens förtroende", "kronan", "utbudsstörningar"];
+      const suggestions = ["styrränta", "räntebana", "KPIF", "BNP", "kronan", "arbetslöshet", "reservation", "likviditetsfacilitet"];
       area.innerHTML = `
         <div class="search-result-card">
           <div style="font-weight:600;color:var(--navy-900);margin-bottom:8px;">Förslag på sökningar i 2026 års material:</div>
@@ -1683,14 +1590,6 @@
         const findPhrase = member ? `"${member}"` : "";
         const mode = window.innerWidth >= 1180 ? "split" : "text";
         openDocument(target.dataset.jumpDoc, { page: pg, mode, find: findPhrase });
-        return;
-      }
-
-      if (target.dataset.quickOpenLast) {
-        const cat = target.dataset.quickOpenLast;
-        const latest = state.appData.meetings[state.appData.meetings.length - 1];
-        const found = latest && latest.documents.find((d) => d.category === cat);
-        if (found) openDocument(found.id, { page: 1 });
         return;
       }
 
